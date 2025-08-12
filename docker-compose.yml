@@ -1,0 +1,19 @@
+version: "3.9"
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: redis-rate
+    command: >
+      redis-server
+      --appendonly no
+      --save ""
+      --maxmemory 0
+      --latency-monitor-threshold 0
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "PING"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+    restart: unless-stopped
